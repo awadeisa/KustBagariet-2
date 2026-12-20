@@ -18,15 +18,11 @@ var ordersTable =
 
 customersTable.CreateIfNotExists();
 
-await customersTable.UpsertEntityAsync(
-    new TableEntity("Customer", "1")
-    {
-        ["Name"] = "Robi Komo",
-        ["Email"] = "komo@moon.com"
-    });
 
 
 ordersTable.CreateIfNotExists();
+
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -115,14 +111,8 @@ app.MapPost("/api/orders", async (OrderRequest request) =>
 
 
 
-    await ordersTable.UpsertEntityAsync(
-    new TableEntity("Orders", "1")
-    {
-        ["CustomerName"] = "Robin komo",
-        ["Product"] = "PrincessTårta",
-        ["Quantity"] = 1
-    });
-    
+
+  app.MapHealthChecks("/health");  
 
 app.Run();
 
